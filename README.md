@@ -8,7 +8,8 @@
 ## 简介
 
 Txt Fish 是基于原本txt-statusbar-reader插件的改进版，由于原本插件的作者失踪，只好重写了一个。
-本一个为程序员打造的摸鱼神器！它能在 VSCode 的状态栏显示指定的 txt 文件内容，让你在工作间隙偷偷看小说而不被察觉。双击状态栏即可弹出功能菜单，单击则向下翻页，轻松实现摸鱼自由。
+
+本插件一个为程序员打造的摸鱼神器！它能在 VSCode 的状态栏显示指定的 txt 文件内容，让你在工作间隙偷偷看小说而不被察觉。双击状态栏即可弹出功能菜单，单击则向下翻页，轻松实现摸鱼自由。
 
 ## 特性
 
@@ -95,6 +96,7 @@ A: 完全支持，文件列表会按中文排序。
 ## 🤝 贡献
 
 欢迎支持本插件前身：[txt-statusbar-reader](https://marketplace.visualstudio.com/items?itemName=jdx-plugin-01.txt-statusbar-reader)
+
 欢迎提交 Issue 和 PR！
 
 ## 📄 许可证

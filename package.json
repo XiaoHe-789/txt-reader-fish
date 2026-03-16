@@ -53,7 +53,7 @@
 			},
 			{
 				"command": "txtFish.clearStatusBar",
-				"title": "Txt Reader: 清空状态栏"
+				"title": "Txt Reader: 应激模式(清空状态栏)"
 			},
 			{
 				"command": "txtFish.restoreStatusBar",
