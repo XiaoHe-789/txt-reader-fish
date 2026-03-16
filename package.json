@@ -4,7 +4,7 @@
   "description": "基于txt-statusbar-reader改进，在 VS Code 状态栏中按行展示 txt 内容",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.60.0"
   },
   "categories": [
     "Other"
@@ -12,12 +12,100 @@
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
-    "commands": [
-      {
-        "command": "txt-reader-fish.helloWorld",
-        "title": "Hello World"
-      }
-    ]
+    "configuration": {
+			"title": "Txt Reader Fish",
+			"properties": {
+				"txtFish.folderPath": {
+					"type": "string",
+					"default": "C:\\readTxt",
+					"description": "txt文件所在的文件夹路径"
+				},
+				"txtFish.maxLineLength": {
+					"type": "number",
+					"default": 40,
+					"minimum": 10,
+					"maximum": 200,
+					"description": "每行显示的最大字符长度"
+				},
+				"txtFish.overallLength": {
+					"type": "number",
+					"default": 10,
+					"minimum": 0,
+					"maximum": 200,
+					"description": "显示行"
+				},
+				"txtFish.alignment": {
+					"type": "string",
+					"default": "left",
+					"enum": ["left", "center", "right"],
+					"description": "文本对齐方式"
+				}
+			}
+		},
+		"commands": [
+			{
+				"command": "txtFish.nextLine",
+				"title": "TXT Reader: 下一行"
+			},
+			{
+				"command": "txtFish.previousLine",
+				"title": "TXT Reader: 上一行"
+			},
+			{
+				"command": "txtFish.clearStatusBar",
+				"title": "Txt Reader: 清空状态栏"
+			},
+			{
+				"command": "txtFish.restoreStatusBar",
+				"title": "Txt Reader: 恢复状态栏"
+			},
+			{
+				"command": "txtFish.switchToPrevFile",
+				"title": "Txt Reader: 切换到上一个文件"
+			},
+			{
+				"command": "txtFish.switchToNextFile",
+				"title": "Txt Reader: 切换到下一个文件"
+			},
+			{
+				"command": "txtFish.selectTxtFile",
+				"title": "Txt Reader: 选择 TXT 文件"
+			},
+			{
+				"command": "txtFish.showMenu",
+				"title": "Txt Reader: 打开阅读菜单"
+			},
+			{
+				"command": "txtFish.openSettings",
+				"title": "Txt Reader: 打开设置"
+			},
+			{
+				"command": "txtFish.editConfig",
+				"title": "Txt Reader: 编辑配置文件"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "txtFish.nextLine",
+				"key": "ctrl+down",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "txtFish.previousLine",
+				"key": "ctrl+up",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "txtFish.clearStatusBar",
+				"key": "ctrl+0",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "txtFish.restoreStatusBar",
+				"key": "ctrl+1",
+				"when": "editorTextFocus"
+			}
+		]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
